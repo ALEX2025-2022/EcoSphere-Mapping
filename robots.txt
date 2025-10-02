@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alex2025-2022.github.io/EcoSphereMapping/sitemap.xml

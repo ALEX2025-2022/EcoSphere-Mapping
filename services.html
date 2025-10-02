@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO Meta Tags -->
+<meta name="description" content="EcoSphere Mapping specializes in GIS, Remote Sensing, Environmental Modelling,wildlife consevation and Smart Cities.">
+<meta name="keywords" content="GIS, Remote Sensing, Environmental Modelling, Smart Cities, GeoAI, Climate Change, wildlife consevation">
+<meta name="author" content="Alex Nyaga">
+
+<!-- Open Graph (for social media previews) -->
+<meta property="og:title" content="EcoSphere Mapping | GIS & Conservation">
+<meta property="og:description" content="Explore GIS, Remote Sensing, and Environmental Modelling solutions.">
+<meta property="og:image" content="images/logo.png"> <!-- replace with actual hosted image -->
+<meta property="og:url" content="https://eco-mapping.netlify.app">
+<!-- replace with your site URL -->
+
+
+
+<title>EcoSphere Mapping | Services</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+body { background:#f4f4f4; color:#000; }
+
+/* Navbar */
+nav {
+  position:fixed; top:0; left:0; width:100%; z-index:1000;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:15px 50px; background:rgba(0,0,0,0.3); color:white;
+}
+nav ul { list-style:none; display:flex; gap:20px; }
+nav a { text-decoration:none; color:white; font-weight:bold; transition:0.3s; }
+nav a:hover { color:#ffd700; }
+nav .logo { display:flex; align-items:center; gap:10px; }
+nav .logo img { height:50px; width:auto; }
+
+/* Hero Section */
+.hero-services {
+  width:100%; 
+  height:50vh; 
+  background-image: url('images/serviceshero.jpg'); /* <-- your hero image path */
+  background-size: cover;  /* makes image cover the entire hero */
+  background-position: center; /* centers the image */
+  display:flex; 
+  justify-content:center; 
+  align-items:center;
+  margin-top:80px; 
+  color:white; 
+  text-align:center;
+}
+
+.hero-services h1 { font-size:3em; color:orange; text-shadow:2px 2px 5px #000; }
+.hero-services p { font-size:1.3em; text-shadow:1px 1px 4px #000; }
+
+/* Zigzag Container */
+.container { position:relative; padding:60px 5%; }
+.container::before {
+  content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:4px; height:100%; background:#ccc; z-index:1;
+}
+
+/* Service Item */
+.service-item {
+  position:relative; display:flex; width:100%; margin-bottom:80px; z-index:2;
+}
+.service-item:nth-child(even){ flex-direction:row-reverse; }
+.service-item .service-image {
+  flex:1; cursor:pointer; position:relative;
+}
+.service-item .service-image img {
+  width:100%; height:450px; object-fit:cover; display:block;
+  transition: transform 0.5s;
+}
+.service-item .service-image img:hover { transform:scale(1.05); }
+.service-item .service-image .title-overlay {
+  position:absolute; top:10px; left:10px; background:rgba(255,165,0,0.8); color:#fff;
+  padding:8px 15px; font-weight:bold; font-size:1.2em;
+}
+.service-item .service-content {
+  flex:1; padding:0 40px; display:flex; align-items:center;
+}
+
+/* Modal */
+.modal { 
+  display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.9); justify-content:center; align-items:center;
+  z-index:10000; overflow:auto;
+}
+.modal-content {
+  position:relative; background:#fff; padding:20px; max-width:900px; width:90%;
+  margin:40px auto; border-radius:0;
+}
+.modal-close {
+  position:absolute; top:10px; right:15px; font-size:2em; cursor:pointer;
+  color:#000; font-weight:bold; z-index:10001;
+}
+.modal-content img { width:100%; height:auto; display:block; margin-bottom:20px; }
+.modal-content p {
+  text-align:justify; font-family:'Times New Roman', serif; font-size:1em; line-height:1.8;
+}
+
+/* Footer */
+footer { background:#222; color:#ddd; padding:40px 10%; text-align:center; margin-top:40px; }
+.socials a { color:#ddd; margin:0 10px; font-size:1.5em; transition:0.3s; }
+.socials a:hover { color:#ffd700; }
+
+/* CTA Section */
+.cta {
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+  margin: 60px 0 0 0;
+}
+.cta h2 {
+  font-size: 2.5em;
+  margin-bottom: 15px;
+}
+.cta p {
+  font-size: 1.2em;
+  margin-bottom: 25px;
+}
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.cta .btn {
+  background: white;
+  color: #f86d43;
+  padding: 12px 25px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+.cta .btn:hover {
+  background: #222;
+  color: #ffd700;
+}
+.cta .btn-alt {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+}
+.cta .btn-alt:hover {
+  background: white;
+  color: #ff5722;
+}
+
+
+/* Hire Modal */
+.hire-content {
+  text-align: center;
+}
+.hire-content h2 {
+  margin-bottom: 15px;
+}
+.hire-content p {
+  margin-bottom: 25px;
+  font-size: 1.1em;
+}
+.hire-icons {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.hire-icons a {
+  text-decoration: none;
+  color: #ff5722;
+  font-size: 1.5em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+.hire-icons a:hover {
+  color: #ffd700;
+  transform: scale(1.1);
+}
+.hire-icons span {
+  font-size: 0.9em;
+  font-weight: bold;
+}
+
+
+/* Responsive */
+@media (max-width:900px){
+  .service-item { flex-direction:column; }
+  .service-item .service-content { padding:20px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo"><img src="images/logo.png" alt="EcoSphere Mapping"><span>EcoSphere Mapping</span></div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<div class="hero-services">
+  <div>
+    <h1>Services</h1>
+    <p>Delivering cutting-edge Spatial solutions</p>
+  </div>
+</div>
+
+<!-- Services Zigzag -->
+<div class="container">
+
+  <!-- Loop through 10 services -->
+  <div class="service-item">
+    <div class="service-image" data-desc="<strong>Environmental Modelling</strong><br>Environmental modelling involves simulating and analyzing the interactions between natural systems and human activities. Using GIS and remote sensing, I develop models that predict the impacts of land degradation, climate variability, and ecosystem changes. This service provides insights into issues such as deforestation, soil erosion, and biodiversity loss, helping policymakers and organizations create sustainable strategies for resource management. My work ensures that environmental decisions are data-driven, scientifically grounded, and tailored to local conditions.">
+      <img src="images/envmodelling.jpg" alt="Environmental Modelling">
+      <div class="title-overlay">Environmental Modelling</div>
+    </div>
+    <div class="service-content"></div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-image" data-desc="<strong>Smart Cities & Urban Planning</strong><br>In the age of rapid urbanization, smart city solutions are essential for sustainable growth. I apply spatial analysis and remote sensing to map urban expansion, model transportation networks, and design GIS-based land information systems. By integrating geospatial data with modern urban planning tools, I help cities reduce congestion, optimize land use, and improve service delivery. My services also extend to smart infrastructure monitoring, energy efficiency planning, and supporting governments in transforming urban spaces into more resilient, sustainable, and technology-driven environments.">
+      <img src="images/urbanplanning.jpg" alt="Smart Cities & Urban Planning">
+      <div class="title-overlay">Smart Cities & Urban Planning</div>
+    </div>
+    <div class="service-content"></div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-image" data-desc="<strong>Hydrological & Hydraulic Modelling</strong><br>Water is a critical resource, and managing it requires precise modelling. I specialize in hydrological and hydraulic modelling using tools such as HEC-RAS, HEC-HMS, SWAT, and QSWAT+. My services include watershed delineation, streamflow simulation, flood risk mapping, and hydraulic modelling of river systems. These analyses are crucial for designing dams, irrigation systems, and flood prevention structures. By integrating satellite-derived data with hydrological models, I provide accurate predictions and actionable insights for water resource managers, planners, and environmental agencies.">
+      <img src="images/hydrological.jpg" alt="Hydrological & Hydraulic Modelling">
+      <div class="title-overlay">Hydrological & Hydraulic Modelling</div>
+    </div>
+    <div class="service-content"></div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-image" data-desc="<strong>Disaster & Risk Management</strong><br>Disaster management is increasingly reliant on geospatial intelligence. I offer remote sensing and GIS-based solutions for hazard mapping, vulnerability analysis, and early warning systems. From floods and droughts to landslides and wildfires, I provide spatial data that informs preparedness and response efforts. My services also include post-disaster damage assessment, enabling governments and NGOs to allocate resources effectively. By leveraging Earth observation data and predictive models, I help organizations minimize risks, save lives, and strengthen resilience against climate-related disasters.">
+      <img src="images/Climate.jpg" alt="Disaster & Risk Management">
+      <div class="title-overlay">Disaster & Risk Management</div>
+    </div>
+    <div class="service-content"></div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-image" data-desc="<strong>Agriculture & Food Security</strong><br>I provide advanced geospatial solutions for agricultural monitoring and food security. Using satellite imagery, drone surveys, and vegetation indices such as NDVI, I help farmers and organizations assess crop health, predict yields, and detect pests or diseases. My services also include soil health mapping, irrigation planning, and precision agriculture techniques that optimize resource use. These insights empower stakeholders to increase productivity, reduce losses, and ensure long-term food security in the face of climate variability.">
+      <img src="images/agriculture.jpg" alt="Agriculture & Food Security">
+      <div class="title-overlay">Agriculture & Food Security</div>
+    </div>
+    <div class="service-content"></div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-image" data-desc="<strong>Wildlife Conservation & Habitat Mapping</strong><br>Conserving wildlife requires accurate spatial knowledge of habitats and species distribution. I use GIS and remote sensing to create habitat suitability models, analyze migration corridors, and monitor land cover changes in protected areas. My work supports biodiversity conservation, anti-poaching efforts, and ecosystem restoration projects. By integrating satellite data with field observations, I provide detailed maps and models that guide conservation strategies, ensuring that ecosystems remain balanced and species thrive in their natural environments.">
+      <img src="images/wildlifeconsevation.jpg" alt="Wildlife Conservation & Habitat Mapping">
+      <div class="title-overlay">Wildlife Conservation & Habitat Mapping</div>
+    </div>
+    <div class="service-content"></div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-image" data-desc="<strong>GeoAI Prediction & Simulation Analysis</strong><br>Artificial Intelligence is transforming the geospatial industry, and I harness its power to deliver predictive insights. Using machine learning and deep learning, I analyze satellite imagery for object detection, land use prediction, and environmental change modelling. My GeoAI services provide advanced simulations of urban growth, climate impacts, and ecosystem changes, offering stakeholders the ability to forecast future scenarios. This helps governments, NGOs, and private companies make informed long-term decisions supported by cutting-edge spatial technologies.">
+      <img src="images/geoaiprediction.jpg" alt="GeoAI Prediction & Simulation Analysis">
+      <div class="title-overlay">GeoAI Prediction & Simulation Analysis</div>
+    </div>
+    <div class="service-content"></div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-image" data-desc="<strong>Spatial & Drone Image Analysis</strong><br>Drone technology offers unprecedented detail in spatial analysis, and I specialize in processing drone imagery for various applications. From land cover classification and vegetation health assessment to infrastructure monitoring and 3D landscape modelling, my drone-based analysis provide high-resolution results that complements satellite imagery. By combining aerial surveys with GIS, I deliver actionable insights for agriculture, urban planning, conservation, and engineering projects. These solutions ensure decision-makers have the most accurate, up-to-date information available.">
+      <img src="images/droneimageanalysis.jpg" alt="Spatial & Drone Image Analysis">
+      <div class="title-overlay">Spatial & Drone Image Analysis</div>
+    </div>
+    <div class="service-content"></div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-image" data-desc="<strong>Professional Consulting Services</strong><br>Beyond technical solutions, I offer consulting services to help organizations integrate GIS and remote sensing into their workflows. This includes designing geospatial databases, developing monitoring frameworks, and advising on technology adoption. I work closely with governments, NGOs, academic institutions, and private companies to align geospatial solutions with their strategic goals. My consulting approach emphasizes innovation, efficiency, and sustainability, ensuring that clients maximize the value of geospatial technologies for their specific needs.">
+      <img src="images/consulting.jpg" alt="Professional Consulting Services">
+      <div class="title-overlay">Professional Consulting Services</div>
+    </div>
+    <div class="service-content"></div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-image" data-desc="<strong>Customized Training Programs</strong><br>Knowledge transfer is at the core of my work. I design and deliver customized training programs in GIS, remote sensing, Earth observation platforms, and spatial modelling tools. My training covers popular software such as ArcGIS Pro, QGIS, Google Earth Engine, and ERDAS Imagine. These programs are tailored to the skill levels and objectives of individuals, institutions, and organizations, empowering participants to confidently apply geospatial technologies in their projects.">
+      <img src="images/training.jpg" alt="Customized Training Programs">
+      <div class="title-overlay">Customized Training Programs</div>
+    </div>
+    <div class="service-content"></div>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="modal-close">&times;</span>
+    <img id="modal-img" src="" alt="">
+    <p id="modal-desc"></p>
+  </div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta">
+  <h2>Work With Me</h2>
+  <p>Looking for expert geospatial solutions or customized training programs? Let’s connect today!</p>
+  <div class="cta-buttons">
+    <a href="#" id="hireBtn" class="btn">Hire Me</a> <!-- Added id="hireBtn" -->
+   <a href="#" id="trainingBtn" class="btn btn-alt">Reach Out for Training</a>
+
+  </div>
+</div>
+
+
+<!-- Hire Me Modal -->
+<div class="modal" id="hireModal">
+  <div class="modal-content hire-content">
+    <span class="modal-close" id="hireClose">&times;</span>
+    <h2>Hire Me</h2>
+    <p>Select how you’d like to reach me:</p>
+    <div class="hire-icons">
+      <a href="mailto:kariukinyaga202@gmail.com" target="_blank">
+        <i class="fas fa-envelope"></i>
+        <span>Email</span>
+      </a>
+      <a href="tel:+254757934764">
+        <i class="fas fa-phone"></i>
+        <span>Phone</span>
+      </a>
+      <a href="https://www.linkedin.com/in/alex-nyaga-939804350?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">
+        <i class="fab fa-linkedin"></i>
+        <span>LinkedIn</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Training Modal -->
+<div class="modal" id="trainingModal">
+  <div class="modal-content hire-content">
+    <span class="modal-close" id="trainingClose">&times;</span>
+    <h2>Training Programs</h2>
+    <p>Select how you’d like to reach me for training inquiries:</p>
+    <div class="hire-icons">
+      <a href="mailto:kariukinyaga202@gmail.com" target="_blank">
+        <i class="fas fa-envelope"></i>
+        <span>Email</span>
+      </a>
+      <a href="tel:+254757934764">
+        <i class="fas fa-phone"></i>
+        <span>Phone</span>
+      </a>
+      <a href="https://www.linkedin.com/in/alex-nyaga-939804350?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">
+        <i class="fab fa-linkedin"></i>
+        <span>LinkedIn</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Footer -->
+<footer>
+<p>&copy; 2025 EcoSphere Mapping</p>
+<div class="socials">
+  <a href="https://www.linkedin.com/in/alex-nyaga-939804350?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+  <a href="https://x.com/AlexNyaga2000?t=Og-D65UEyc7TC0hKIS6MGA&s=09"><i class="fab fa-x-twitter"></i></a>
+  <a href="mailto:kariukinyaga202@gmail.com"><i class="fas fa-envelope"></i></a>
+</div>
+</footer>
+
+<script>
+// Modal functionality
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modal-img');
+const modalDesc = document.getElementById('modal-desc');
+
+document.querySelectorAll('.service-image').forEach(imgDiv => {
+  imgDiv.addEventListener('click', () => {
+    const imgElement = imgDiv.querySelector('img');
+    const desc = imgDiv.getAttribute('data-desc');
+    if(imgElement && desc){
+      modal.style.display = 'flex';
+      modalImg.src = imgElement.src;
+      modalDesc.innerHTML = desc;
+    } else {
+      console.error("Image or description missing for this service.");
+    }
+  });
+});
+
+document.querySelector('.modal-close').addEventListener('click', () => { 
+  modal.style.display = 'none'; 
+});
+window.addEventListener('click', e => { 
+  if(e.target == modal){ 
+    modal.style.display = 'none'; 
+  }
+});
+</script>
+
+
+
+ <script>
+    // ================= Service Modal code =================
+    // (your existing service modal JavaScript here...)
+
+    // ================= HIRE ME MODAL =================
+    const hireBtn = document.getElementById('hireBtn');
+    const hireModal = document.getElementById('hireModal');
+    const hireClose = document.getElementById('hireClose');
+
+    hireBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      hireModal.style.display = 'flex';
+    });
+
+    hireClose.addEventListener('click', () => {
+      hireModal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target == hireModal) {
+        hireModal.style.display = 'none';
+      }
+    });
+
+
+    // ================= TRAINING MODAL =================
+const trainingBtn = document.getElementById('trainingBtn');
+const trainingModal = document.getElementById('trainingModal');
+const trainingClose = document.getElementById('trainingClose');
+
+trainingBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  trainingModal.style.display = 'flex';
+});
+
+trainingClose.addEventListener('click', () => {
+  trainingModal.style.display = 'none';
+});
+
+window.addEventListener('click', (e) => {
+  if (e.target == trainingModal) {
+    trainingModal.style.display = 'none';
+  }
+});
+
+  </script>
+
+</body>
+</html>

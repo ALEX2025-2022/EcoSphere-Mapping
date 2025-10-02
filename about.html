@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO Meta Tags -->
+<meta name="description" content="EcoSphere Mapping specializes in GIS, Remote Sensing, Environmental Modelling, wildlife consevation and Smart Cities.">
+<meta name="keywords" content="GIS, Remote Sensing, Environmental Modelling, Smart Cities, GeoAI, Climate Change, wildlife consevation">
+<meta name="author" content="Alex Nyaga">
+
+<!-- Open Graph (for social media previews) -->
+<meta property="og:title" content="EcoSphere Mapping | GIS & Conservation">
+<meta property="og:description" content="Explore GIS, Remote Sensing, and Environmental Modelling solutions.">
+<meta property="og:image" content="images/logo.png"> <!-- replace with actual hosted image -->
+<meta property="og:url" content="https://eco-mapping.netlify.app">
+ <!-- replace with your site URL -->
+
+
+<title>EcoSphere Mapping | About</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* Global */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#f4f4f4; color:#000; font-family:Arial,sans-serif; }
+
+/* Navbar */
+nav {
+  position:fixed; top:0; left:0; width:100%; z-index:1000;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:15px 50px; background:rgba(0,0,0,0.4); color:white;
+}
+nav ul { list-style:none; display:flex; gap:20px; }
+nav a { text-decoration:none; color:white; font-weight:bold; transition:0.3s; }
+nav a:hover { color:#ffd700; }
+nav .logo { display:flex; align-items:center; gap:10px; }
+nav .logo img { height:50px; width:auto; }
+
+/* Hero */
+.hero-about {
+  position:relative; width:100%; height:65vh; overflow:hidden; margin-top:80px;
+}
+.hero-about img {
+  width:100%; height:100%; object-fit:cover;
+}
+
+/* Overlay heading */
+.hero-overlay {
+  position:absolute; top:30%; left:50%; transform:translateX(-50%);
+  text-align:center; color:white; z-index:1;
+}
+.hero-overlay h1 { font-size:4em; color:orange; text-shadow:2px 2px 5px #000; }
+.hero-overlay p { font-size:1.6em; color:white; text-shadow:1px 1px 4px #000; }
+
+/* Container layout */
+.container { display:flex; flex-direction:column; gap:100px; padding:60px 10%; font-family:'Times New Roman', Times, serif; text-align:justify; }
+
+/* Sections */
+.section { display:flex; flex-wrap:wrap; gap:50px; align-items:center; }
+.section img { flex:1 1 45%; width:100%; height:400px; object-fit:cover; border-radius:1px; }
+.section-content { flex:1 1 45%; font-size:1.1em; line-height:1.8; }
+
+/* Footer */
+footer { background:#222; color:#ddd; padding:40px 10%; text-align:center; margin-top:40px; }
+.socials a { color:#ddd; margin:0 10px; font-size:1.5em; transition:0.3s; }
+.socials a:hover { color:#ffd700; }
+
+/* Scroll animation */
+.section { opacity:0; transform:translateY(50px); transition: all 0.8s ease-out; }
+.section.visible { opacity:1; transform:translateY(0); }
+
+/* Responsive */
+@media (max-width:900px) {
+  .section { flex-direction:column; gap:30px; }
+  .section img { height:auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo"><img src="images/logo.png" alt="EcoSphere Mapping"><span>EcoSphere Mapping</span></div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<div class="hero-about">
+  <img src="images/hero1p3.png" alt="About EcoSphere Mapping">
+  <div class="hero-overlay">
+    <h1>ABOUT ME</h1>
+    <p>Mapping Nature, Protecting Life</p>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+
+  <!-- Founder Story Section -->
+  <div class="section">
+    <img src="images/profile1.jpg" alt="Founder - Kariuki Alex Nyaga">
+    <div class="section-content">
+      <h2>Meet the Founder</h2>
+      <p>Hi, I am Kariuki Alex Nyaga, the founder of EcoSphere Mapping. My passion for environmental conservation and geospatial technology inspired me to start this venture. I aim to provide accurate and actionable geospatial data that helps governments, organizations, and communities make informed decisions to protect wildlife, monitor climate change, and support sustainable development.</p>
+    </div>
+  </div>
+
+  <!-- Mission & Vision Section -->
+  <div class="section">
+    <div class="section-content">
+      <h2>My Mission & Vision</h2>
+      <p><strong>Mission:</strong> To leverage cutting-edge mapping technologies to empower decision-makers in conserving the environment and mitigating the impacts of climate change.</p>
+      <p><strong>Vision:</strong> To be recognized as a leading geospatial expert, driving sustainable environmental solutions across Kenya and beyond.</p>
+    </div>
+    <img src="images/misssionvision.jpg" alt="Mission and Vision">
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+<p>&copy; 2025 EcoSphere Mapping</p>
+<div class="socials">
+  <a href="https://www.linkedin.com/in/alex-nyaga-939804350?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+  <a href="https://x.com/AlexNyaga2000?t=Og-D65UEyc7TC0hKIS6MGA&s=09"><i class="fab fa-x-twitter"></i></a>
+  <a href="mailto:kariukinyaga202@gmail.com"><i class="fas fa-envelope"></i></a>
+</div>
+</footer>
+
+<script>
+// Scroll animation
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('visible'); }});
+},{ threshold:0.2 });
+sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>

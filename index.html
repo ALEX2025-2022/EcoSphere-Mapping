@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO Meta Tags -->
+<meta name="description" content="EcoSphere Mapping specializes in GIS, Remote Sensing, Environmental Modelling, and Smart Cities.">
+<meta name="keywords" content="GIS, Remote Sensing, Environmental Modelling, Smart Cities, GeoAI, Climate Change">
+<meta name="author" content="Alex Nyaga">
+
+<!-- Open Graph (for social media previews) -->
+<meta property="og:title" content="EcoSphere Mapping | GIS & Conservation">
+<meta property="og:description" content="Explore GIS, Remote Sensing, and Environmental Modelling solutions.">
+<meta property="og:image" content="images/logo.png"> <!-- replace with actual hosted image -->
+<meta property="og:url" content="https://eco-mapping.netlify.app">
+<!-- replace with your site URL -->
+
+
+<title>EcoSphere Mapping | GIS & Conservation</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+html { scroll-behavior:smooth; }
+body { background:#f4f4f4; color:#333; }
+
+/* Navbar */
+nav {
+  position:fixed; top:0; left:0; width:100%; z-index:1000;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 50px; background:rgba(0,0,0,0.2); color:white;
+}
+nav .logo {
+  display:flex; align-items:center; gap:10px;
+}
+nav .logo img {
+  height:50px; /* Adjust logo height */
+  width:auto;
+}
+nav ul { list-style:none; display:flex; gap:20px; }
+nav a { text-decoration:none; color:white; font-weight:bold; transition:0.3s; }
+nav a:hover { color:#ffd700; }
+
+/* Hero Images */
+.hero { position:relative; height:90vh; overflow:hidden; }
+.hero img {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  object-fit:cover; opacity:0; transition:opacity 1s;
+}
+.hero img.active { opacity:1; }
+.hero-text {
+  position:absolute; top:40%; left:10%; max-width:600px;
+  background:rgba(0,0,0,0.5); color:white; padding:20px;
+  animation:fadeIn 1.2s ease;
+}
+
+/* Sections */
+section { padding:80px 10%; text-align:center; }
+h2 { font-size:2.2em; margin-bottom:20px; color:#003300; }
+
+/* Focus Areas */
+.focus { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:40px; }
+.card { position:relative; background:#fff; border:1px solid #ddd; overflow:hidden; cursor:pointer; transition:transform 0.3s, box-shadow 0.3s; }
+.card img { width:100%; height:200px; object-fit:cover; }
+.card h3 { margin:15px; color:#004400; }
+.card p { margin:0 15px 10px; }
+
+/* Overlay */
+.overlay {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.6); color:white;
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; transition:opacity 0.4s;
+  font-size:1.2em; font-weight:bold; cursor:pointer;
+}
+.card:hover .overlay { opacity:1; }
+
+/* Modal */
+.modal {
+  display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:2000;
+}
+.modal-content {
+  position:relative;
+  background:white; padding:40px; width:90%; max-width:1000px;
+  text-align:left; box-shadow:0 15px 40px rgba(0,0,0,0.5); animation:fadeInModal 0.5s ease;
+  font-size:0.95em;
+}
+.close-btn {
+  position:absolute; top:15px; right:20px; background:none; border:none; font-size:1.5em;
+  cursor:pointer; color:#333;
+}
+.close-btn:hover { color:#228B22; }
+
+/* Impact */
+.stats { display:flex; justify-content:center; gap:60px; margin-top:40px; }
+.stat h3 { font-size:2.5em; color:#228B22; }
+.stat p { margin-top:5px; }
+
+/* News */
+.news-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:40px; }
+.news-card { background:#fff; border:1px solid #ddd; overflow:hidden; transition:transform 0.3s, box-shadow 0.3s; }
+.news-card img { width:100%; height:250px; object-fit:cover; }
+.news-card h4 { margin:15px; color:#004400; }
+.news-card p { margin:0 15px 20px; }
+
+/* Footer */
+footer { background:#222; color:#ddd; padding:40px 10%; text-align:center; }
+.socials a { color:#ddd; margin:0 10px; font-size:1.5em; transition:0.3s; }
+.socials a:hover { color:#ffd700; }
+
+/* Animations */
+@keyframes fadeIn { from {opacity:0;} to{opacity:1;} }
+@keyframes fadeInModal { from {opacity:0; transform:scale(0.95);} to{opacity:1; transform:scale(1);} }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">
+    <img src="images/logo.png" alt="EcoSphere Mapping Logo">
+    <span>EcoSphere Mapping</span>
+  </div>
+  <ul>
+    <li><a href="#hero-text">Home</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Images -->
+<div class="hero">
+  <img src="images/ENV.jpg" class="active" alt="Environmental Modelling">
+  <img src="images/SMART.jpg" alt="Smart Cities">
+  <img src="images/WILDLIFEE.jpg" alt="Wildlife Conservation">
+  <img src="images/ECOLOGY.jpg" alt="Ecology">
+  <img src="images/AI.jpg" alt="GeoAI">
+  <img src="images/Climate.jpg" alt="Climate Change">
+  <img src="images/DISASTER.jpg" alt="Disaster Management">
+
+  <div class="hero-text" id="hero-text">
+    <h1>Environmental Modelling</h1>
+    <p>Highlighting our expertise in environmental modelling.</p>
+  </div>
+</div>
+
+<!-- Focus Areas -->
+<section id="focus">
+<h2>What I Do</h2>
+<div class="focus">
+  <div class="card">
+    <img src="images/ENV3.jpg" alt="Environmental Modelling">
+    <div class="overlay" onclick="openModal('Environmental Modelling')">Learn More</div>
+    <h3>Environmental Modelling</h3>
+    <p>Advanced environmental modelling solutions for conservation and urban planning.</p>
+  </div>
+  <div class="card">
+    <img src="images/SMART2.jpg" alt="AI for Analysis & Smart Cities">
+    <div class="overlay" onclick="openModal('AI for Analysis & Smart Cities')">Learn More</div>
+    <h3>AI for Analysis & Smart Cities</h3>
+    <p>Artificial intelligence applied for urban planning and environmental analysis.</p>
+  </div>
+  <div class="card">
+    <img src="images/RS.jpg" alt="Remote Sensing">
+    <div class="overlay" onclick="openModal('Remote Sensing')">Learn More</div>
+    <h3>Remote Sensing</h3>
+    <p>Satellite and drone imagery for monitoring climate change and land use.</p>
+  </div>
+  <div class="card">
+    <img src="images/GIS.jpg" alt="Geospatial Information Science">
+    <div class="overlay" onclick="openModal('Geospatial Information Science')">Learn More</div>
+    <h3>Geospatial Information Science</h3>
+    <p>Utilizing geospatial information science to improve decision making and environmental solutions.</p>
+  </div>
+</div>
+</section>
+
+<!-- Impact -->
+<section>
+<h2>My Impact</h2>
+<div class="stats">
+  <div class="stat"><h3>23+</h3><p>Projects Completed</p></div>
+  <div class="stat"><h3>34+</h3><p>Tutorials & Trainings</p></div>
+  <div class="stat"><h3>10+</h3><p>GIS Software efficient</p></div>
+</div>
+</section>
+
+<!-- News -->
+<section id="news">
+<h2>Latest Highlights</h2>
+<div class="news-cards">
+  <div class="news-card"><img src="images/Big3_Map.png" alt=""><h4>Habitat Suitability Analyysis</h4><p>Using GIS, GeoAI $ RS  to determine the suitable locations of Wild Animals in Aberdares National Park.</p></div>
+  <div class="news-card"><img src="images/geomorphic.PNG" alt=""><h4>Geomorphic Metrics</h4><p>Analyzing satellite imagery to learn the morphology skeleton of a river- River Tana.</p></div>
+  <div class="news-card"><img src="images/drone.png" alt=""><h4>Coffee health analysis</h4><p>Using Drone imagery to study the health of coffee- Dedan Kimathi University.</p></div>
+</div>
+</section>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">&times;</button>
+    <h2 id="modal-title"></h2>
+    <p id="modal-text"></p>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+<p>&copy; 2025 EcoSphere Mapping </p>
+<div class="socials">
+  <a href="https://www.linkedin.com/in/alex-nyaga-939804350?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fab fa-linkedin"></i></a>
+  <a href="https://x.com/AlexNyaga2000?t=Og-D65UEyc7TC0hKIS6MGA&s=09" target="_blank"><i class="fab fa-x-twitter"></i></a>
+  <a href="mailto:kariukinyaga202@gmail.com"><i class="fas fa-envelope"></i></a>
+</div>
+</footer>
+
+<script>
+// Hero Image Slider
+const images = document.querySelectorAll(".hero img");
+const heroTexts = [
+  {title:"Environmental Modelling", text:"Highlighting expertise in environmental modelling."},
+  {title:"Smart Cities", text:"Innovative solutions for smart city planning and management."},
+  {title:"Wildlife Conservation", text:"Protecting wildlife using advanced mapping techniques."},
+  {title:"Ecology", text:"Studying ecosystems to promote sustainable development."},
+  {title:"GeoAI", text:"Applying AI to geospatial data for actionable insights."},
+  {title:"Climate Change", text:"Analyzing climate impacts and mitigation strategies."},
+  {title:"Disaster Management", text:"Using geospatial tools to improve disaster preparedness."}
+];
+const heroTextDiv = document.getElementById("hero-text");
+let current=0;
+function changeImage(){
+  images.forEach(img=>img.classList.remove("active"));
+  images[current].classList.add("active");
+  heroTextDiv.innerHTML=`<h1>${heroTexts[current].title}</h1><p>${heroTexts[current].text}</p>`;
+  current=(current+1)%images.length;
+}
+setInterval(changeImage,3000);
+
+// Modal with expanded info
+function openModal(title){
+  let expandedText = "";
+  switch(title){
+    case "Environmental Modelling":
+      expandedText = "Advanced environmental modelling solutions for conservation and urban planning. \
+I develop predictive models to simulate ecosystem changes, assess environmental risks, \
+and support data-driven decision-making. These models help policymakers and planners create \
+sustainable strategies while minimizing ecological impact.";
+      break;
+    case "AI for Analysis & Smart Cities":
+      expandedText = "Artificial intelligence applied for urban planning and environmental analysis. \
+I utilize AI algorithms to analyze complex datasets, optimize urban infrastructure, \
+monitor resource usage, and predict future trends. This enables cities to be smarter, more efficient, \
+and environmentally sustainable.";
+      break;
+    case "Remote Sensing":
+      expandedText = "Satellite and drone imagery for monitoring climate change and land use. \
+Remote sensing allows capturing of high-resolution data over vast areas, track environmental changes, \
+assess natural resources, and detect early warning signs of disasters. This information supports \
+informed management of ecosystems and resources.";
+      break;
+    case "Geospatial Information Science":
+      expandedText = "Utilizing geospatial information science to improve decision making and environmental solutions. \
+I integrate GIS with field data, statistical analyses, and spatial modeling to provide insights \
+into land use, biodiversity, and urban development. This empowers organizations to make evidence-based decisions.";
+      break;
+  }
+  document.getElementById('modal-title').innerText = title;
+  document.getElementById('modal-text').innerText = expandedText;
+  document.getElementById('modal-text').style.textAlign = "justify";
+  document.getElementById('modal').style.display='flex';
+}
+
+function closeModal(){ document.getElementById('modal').style.display='none'; }
+</script>
+</body>
+</html>

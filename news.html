@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO Meta Tags -->
+<meta name="description" content="EcoSphere Mapping specializes in GIS, Remote Sensing, Environmental Modelling, wildlife consevation and Smart Cities.">
+<meta name="keywords" content="GIS, Remote Sensing, Environmental Modelling, Smart Cities, GeoAI, Climate Change, wildlife consevation">
+<meta name="author" content="Alex Nyaga">
+
+<!-- Open Graph (for social media previews) -->
+<meta property="og:title" content="EcoSphere Mapping | GIS & Conservation">
+<meta property="og:description" content="Explore GIS, Remote Sensing, and Environmental Modelling solutions.">
+<meta property="og:image" content="images/logo.png"> <!-- replace with actual hosted image -->
+<meta property="og:url" content="https://eco-mapping.netlify.app">
+ <!-- replace with your site URL -->
+
+
+<title>EcoSphere Mapping | News</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* Global */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#f4f4f4; color:#000; font-family:Arial,sans-serif; }
+
+/* Navbar */
+nav {
+  position:fixed; top:0; left:0; width:100%; z-index:1000;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:15px 50px; background:rgba(0,0,0,0.3); color:rgb(245, 242, 242);
+}
+nav ul { list-style:none; display:flex; gap:20px; }
+nav a { text-decoration:none; color:white; font-weight:bold; transition:0.3s; }
+nav a:hover { color:#ffd700; }
+nav .logo { display:flex; align-items:center; gap:10px; }
+nav .logo img { height:50px; width:auto; }
+
+/* Hero Slider */
+.hero-news { 
+  position:relative; 
+  width:100%; 
+  height:70vh; 
+  overflow:hidden; 
+  margin-top:80px; 
+}
+.hero-news img { 
+  width:100%; 
+  height:100%; 
+  object-fit:cover; 
+  position:absolute; 
+  top:0; left:0; 
+  opacity:0; 
+  transition:opacity 1s ease-in-out; 
+  z-index:0; 
+}
+.hero-news img.active { opacity:1; }
+
+/* Floating hero text */
+.hero-overlay { 
+  position:absolute; 
+  top:20%; 
+  left:50%; 
+  transform:translateX(-50%); 
+  text-align:center; 
+  z-index:1;
+}
+.hero-overlay h1 { 
+  font-size:4em; 
+  color:orange; 
+  text-shadow:2px 2px 5px #000; 
+}
+.hero-overlay p { 
+  font-size:1.6em; 
+  color:white; 
+  text-shadow:1px 1px 4px #000; 
+}
+
+/* Container layout */
+.container { display:flex; flex-direction:column; gap:100px; padding:60px 10%; }
+
+/* Article */
+.article { 
+  display:flex; 
+  gap:70px; 
+  flex-wrap:wrap; 
+  align-items:flex-start;
+  opacity:0; transform:translateX(-50px); 
+  transition: all 0.8s ease-out; 
+}
+.article.visible { opacity:1; transform:translateX(0); }
+
+.article-image { flex:1 1 50%; overflow:hidden; min-width:400px; }
+.article-image img { width:100%; height:100%; object-fit:cover; display:block; transition: transform 0.6s ease; cursor:pointer; border-radius:0; }
+.article-image img:hover { transform:scale(1.05); }
+
+.article-content { flex:1 1 45%; text-align:justify; font-family:'Times New Roman', Times, serif; }
+.article-content h2 { color:orange; font-size:2em; margin-bottom:20px; }
+.article-content p { font-size:1.2em; line-height:2; margin-bottom:30px; }
+
+/* Read More Modal */
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:10000; }
+.modal-content { background:#fff; padding:30px; max-width:700px; width:90%; position:relative; max-height:80vh; overflow-y:auto; font-family:'Times New Roman', Times, serif; font-size:0.95em; text-align:justify; }
+.modal-close { position:absolute; top:10px; right:15px; font-size:1.5em; cursor:pointer; }
+
+.read-more-btn { padding:10px 20px; background:orange; color:#fff; border:none; cursor:pointer; font-weight:bold; transition:0.3s; }
+.read-more-btn:hover { background:#e67e22; }
+
+/* Footer */
+footer { background:#222; color:#ddd; padding:40px 10%; text-align:center; margin-top:40px; }
+.socials a { color:#ddd; margin:0 10px; font-size:1.5em; transition:0.3s; }
+.socials a:hover { color:#ffd700; }
+
+/* Responsive */
+@media (max-width:900px) { 
+  .article { flex-direction:column; gap:30px; }
+  .article-image img { height:auto; }
+  .hero-overlay h1 { font-size:2.5em; }
+  .hero-overlay p { font-size:1.2em; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo"><img src="images/logo.png" alt="EcoSphere Mapping"><span>EcoSphere Mapping</span></div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Slider -->
+<div class="hero-news">
+  <img src="images/heo1page2.jpg" class="active" alt="Slide 1">
+  <img src="images/hero2.jpg" alt="Slide 2">
+  <img src="images/SMART2.jpg" alt="Slide 3">
+  <div class="hero-overlay">
+    <h1>NEWS</h1>
+    <p>Stay updated with what concerns us</p>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+
+  <!-- Article 1 -->
+  <div class="article">
+    <div class="article-image"><img src="images/hyena.jpg" alt="Hyenas and Buffalo"></div>
+    <div class="article-content">
+      <h2>Wildlife Conservation: Hyenas behavioral change in Aberdare National Park</h2>
+      <p>Aberdare Forest, Kenya (2025) – The Kenya Wildlife Service has raised alarm over an unusual and disturbing behavior among hyenas: they are reportedly castrating buffaloes by targeting their scrotums, rendering the animals reproductively incapacitated. “The hyenas that cannot bring down buffaloes are going for the low-lying scrotum,” explained Dr. Erastus Kanga, Director-General of Kenya Wildlife Service. Wildlife experts link this to predator imbalance. Hyenas historically depended on lion leftovers, but after lion numbers were reduced in parts of Aberdare, the scavenging cycle was broken. Deprived of carcasses, hyenas have adapted by incapacitating buffaloes instead of killing them. This has raised concerns over buffalo reproduction and ecosystem stability. <strong>Documented: 2025 (The Standard)</strong></p>
+      <button class="read-more-btn" data-content="“The hyenas that cannot bring down buffaloes are going for the low-lying scrotum,” explained Dr. Erastus Kanga, Director-General of Kenya Wildlife Service. ">Read More</button>
+    </div>
+  </div>
+
+  <!-- Article 2 -->
+  <div class="article">
+    <div class="article-image"><img src="images/SEALEVEL.jpg" alt="Rising Sea Levels"></div>
+    <div class="article-content">
+      <h2>Climate Change: Rising Sea Levels Threaten Coastal Cities</h2>
+      <p>Mombasa, Kenya (2023) – A report by the Intergovernmental Panel on Climate Change (IPCC) warns that sea levels could rise by up to one meter by 2100, endangering millions of residents in coastal cities like Mombasa and Dar es Salaam. “If current greenhouse gas emissions continue unchecked, East African coastal cities face an existential threat from rising seas,” said Dr. Hoesung Lee, IPCC Chair. The threat is not only ecological but also economic, with port operations, fisheries, and tourism directly at risk. Kenyan authorities are exploring adaptive solutions, including mangrove restoration and sea wall infrastructure, as part of long-term resilience planning. <strong>Documented: 2023 (IPCC)</strong></p>
+      <button class="read-more-btn" data-content="“If current greenhouse gas emissions continue unchecked, East African coastal cities face an existential threat from rising seas,” said Dr. Hoesung Lee, IPCC Chair. ">Read More</button>
+    </div>
+  </div>
+
+  <!-- Article 3 -->
+  <div class="article">
+    <div class="article-image"><img src="images/elephant.jpg" alt="Elephant Population"></div>
+    <div class="article-content">
+      <h2>Wildlife Conservation: Elephant Population in Amboseli Rebounds</h2>
+      <p>Amboseli National Park, Kenya (2022) – After years of poaching pressure, elephant populations in Amboseli are showing strong signs of recovery thanks to conservation programs and local community partnerships. “We have seen a steady rise in elephant births in Amboseli since 2015, a positive outcome of long-term protection efforts,” noted Cynthia Moss, founder of the Amboseli Trust for Elephants. Anti-poaching patrols, stronger legislation, and community-based tourism have been key drivers of this success. The trend highlights the value of sustained conservation policies in reviving endangered species populations. <strong>Documented: 2022 (National Geographic)</strong></p>
+      <button class="read-more-btn" data-content=" “We have seen a steady rise in elephant births in Amboseli since 2015, a positive outcome of long-term protection efforts,” noted Cynthia Moss, founder of the Amboseli Trust for Elephants. ">Read More</button>
+    </div>
+  </div>
+
+  <!-- Article 4 -->
+  <div class="article">
+    <div class="article-image"><img src="images/SMART2.jpg" alt="Nairobi Smart Traffic"></div>
+    <div class="article-content">
+      <h2>Smart Cities: Nairobi to Launch AI-Powered Traffic Lights</h2>
+      <p>Nairobi, Kenya (2024) – The Nairobi Metropolitan Services has announced the introduction of AI-powered traffic light systems aimed at addressing chronic congestion in the city. “Our vision is a Nairobi where traffic is managed intelligently, cutting down commuting time and fuel use,” said NMS Director General Maj. Gen. Mohammed Badi. The system will process real-time traffic data, allowing signals to adjust dynamically. If successful, Nairobi will join Amsterdam and Singapore as global leaders in smart traffic management. <strong>Documented: 2024 (Daily Nation)</strong></p>
+      <button class="read-more-btn" data-content=" “Our vision is a Nairobi where traffic is managed intelligently, cutting down commuting time and fuel use,” said NMS Director General Maj. Gen. Mohammed Badi.">Read More</button>
+    </div>
+  </div>
+
+  <!-- Article 5 -->
+  <div class="article">
+    <div class="article-image"><img src="images/DRONE.jpg" alt="GeoAI Drones"></div>
+    <div class="article-content">
+      <h2>GeoAI: Drones Used to Map Flood Risks in Kisumu</h2>
+      <p>Kisumu, Kenya (2024) – Researchers are deploying AI-powered drones to generate high-resolution flood risk maps along Lake Victoria, an area frequently affected by extreme rainfall events. “GeoAI gives us the predictive power to identify high-risk zones before disasters strike,” explained Prof. George Kimathi of JKUAT. The drones capture satellite-quality imagery that deep learning models analyze to forecast vulnerable areas. County governments are already integrating this data into disaster preparedness strategies. <strong>Documented: 2024 (Science Africa)</strong></p>
+      <button class="read-more-btn" data-content=" “GeoAI gives us the predictive power to identify high-risk zones before disasters strike,” explained Prof. George Kimathi of JKUAT. ">Read More</button>
+    </div>
+  </div>
+
+  <!-- Article 6 -->
+  <div class="article">
+    <div class="article-image"><img src="images/MOZAMBIQUE.jpg" alt="Mozambique Cyclone"></div>
+    <div class="article-content">
+      <h2>Disaster Management: Early Warning Saves Lives in Mozambique Cyclone</h2>
+      <p>Beira, Mozambique (2023) – The United Nations has credited an early warning system with saving thousands of lives during Cyclone Freddy, which battered southern Africa in early 2023. “Timely warnings gave vulnerable communities a chance to move to higher ground before the cyclone struck,” said Mami Mizutori, UN Special Representative for Disaster Risk Reduction. While infrastructure destruction was widespread, the significantly lower death toll compared to past cyclones underscores the effectiveness of preparedness programs. This success strengthens calls for regional investments in climate adaptation and risk reduction. <strong>Documented: 2023 (UNDRR)</strong></p>
+      <button class="read-more-btn" data-content=" “Timely warnings gave vulnerable communities a chance to move to higher ground before the cyclone struck,” said Mami Mizutori, UN Special Representative for Disaster Risk Reduction. ">Read More</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="modal-close">&times;</span>
+    <div id="modal-text"></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+<p>&copy; 2025 EcoSphere Mapping</p>
+<div class="socials">
+  <a href="https://www.linkedin.com/in/alex-nyaga-939804350?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+  <a href="https://x.com/AlexNyaga2000?t=Og-D65UEyc7TC0hKIS6MGA&s=09"><i class="fab fa-x-twitter"></i></a>
+  <a href="mailto:kariukinyaga202@gmail.com"><i class="fas fa-envelope"></i></a>
+</div>
+</footer>
+
+<script>
+// Hero slider
+let slides = document.querySelectorAll('.hero-news img');
+let currentSlide = 0;
+setInterval(() => {
+  slides[currentSlide].classList.remove('active');
+  currentSlide = (currentSlide + 1) % slides.length;
+  slides[currentSlide].classList.add('active');
+}, 3000);
+
+// Modal functionality
+const modal = document.getElementById('modal');
+const modalText = document.getElementById('modal-text');
+document.querySelectorAll('.read-more-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    modalText.innerHTML = btn.getAttribute('data-content');
+    modal.style.display = 'flex';
+  });
+});
+document.querySelector('.modal-close').addEventListener('click', () => { modal.style.display = 'none'; });
+window.addEventListener('click', e => { if(e.target==modal){ modal.style.display='none'; }});
+
+// Scroll animation
+const articles = document.querySelectorAll('.article');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('visible'); }});
+},{ threshold:0.2 });
+articles.forEach(article => observer.observe(article));
+</script>
+
+</body>
+</html>
